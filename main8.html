@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Effects</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    #blinkText {
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Click on any heading to hide it</h2>
+<h3>Heading One</h3>
+<h3>Heading Two</h3>
+
+<p id="blinkText">This text will blink using jQuery</p>
+
+<form>
+  <input type="checkbox" id="agree"> I agree to the terms<br><br>
+  <input type="submit" id="submitBtn" value="Submit" disabled>
+</form>
+
+<script>
+  $(document).ready(function(){
+    // Disable submit button until checkbox checked
+    $("#agree").click(function(){
+      if($(this).is(":checked")){
+        $("#submitBtn").prop("disabled", false);
+      } else {
+        $("#submitBtn").prop("disabled", true);
+      }
+    });
+
+    // Blink text
+    setInterval(function(){
+      $("#blinkText").fadeOut(500).fadeIn(500);
+    }, 1000);
+
+    // Hide headings on click
+    $("h3, h2").click(function(){
+      $(this).hide();
+    });
+  });
+</script>
+
+</body>
+</html>

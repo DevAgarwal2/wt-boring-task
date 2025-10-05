@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Div Shapes and CSS Properties</title>
+  <style>
+    .container {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .circle {
+      width: 150px;
+      height: 150px;
+      position: relative;
+    }
+    .quarter {
+      width: 75px;
+      height: 75px;
+      border-radius: 0 100% 0 0;
+      position: absolute;
+    }
+    /* Colors and positions */
+    .q1 { background: red; top: 0; right: 0; border-top-right-radius: 100%; }
+    .q2 { background: skyblue; top: 0; left: 0; border-top-left-radius: 100%; }
+    .q3 { background: orange; bottom: 0; left: 0; border-bottom-left-radius: 100%; }
+    .q4 { background: yellow; bottom: 0; right: 0; border-bottom-right-radius: 100%; }
+
+    /* Box properties demo */
+    .box-demo {
+      margin: 20px;
+      padding: 20px;
+      outline: 2px solid blue;
+      box-shadow: 5px 5px 10px gray;
+      width: 150px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<h3>Figure Design Using 4 Divs</h3>
+<div class="container">
+  <div class="circle">
+    <div class="quarter q1"></div>
+    <div class="quarter q2"></div>
+    <div class="quarter q3"></div>
+    <div class="quarter q4"></div>
+  </div>
+
+  <div class="circle" style="transform: rotate(45deg);">
+    <div class="quarter q1"></div>
+    <div class="quarter q2"></div>
+    <div class="quarter q3"></div>
+    <div class="quarter q4"></div>
+  </div>
+
+  <div class="circle" style="transform: rotate(90deg);">
+    <div class="quarter q1"></div>
+    <div class="quarter q2"></div>
+    <div class="quarter q3"></div>
+    <div class="quarter q4"></div>
+  </div>
+</div>
+
+<h3>Box Shadow, Margin, Padding, Outline Example</h3>
+<div class="box-demo">
+  Box with Shadow, Margin, Padding, Outline
+</div>
+
+</body>
+</html>

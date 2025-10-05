@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Concepts</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 240px;
+    }
+    td {
+      width: 30px;
+      height: 30px;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+
+<h3>1. Arithmetic Operations</h3>
+<script>
+  var a = 10, b = 5;
+  document.write("Addition: " + (a + b) + "<br>");
+  document.write("Subtraction: " + (a - b) + "<br>");
+  document.write("Multiplication: " + (a * b) + "<br>");
+  document.write("Division: " + (a / b) + "<br>");
+</script>
+
+<h3>2. Check Even or Odd</h3>
+<script>
+  var num = 7;
+  if(num % 2 == 0)
+    document.write(num + " is Even<br>");
+  else
+    document.write(num + " is Odd<br>");
+</script>
+
+<h3>3. Factorial of Number</h3>
+<script>
+  var n = 5;
+  var fact = 1;
+  for(var i = 1; i <= n; i++){
+    fact = fact * i;
+  }
+  document.write("Factorial of " + n + " is " + fact + "<br>");
+</script>
+
+<h3>4. Table (Nested Loop)</h3>
+<script>
+  document.write("<table>");
+  for(var i = 0; i < 8; i++){
+    document.write("<tr>");
+    for(var j = 0; j < 8; j++){
+      if((i + j) % 2 == 0)
+        document.write("<td style='background:black;'></td>");
+      else
+        document.write("<td></td>");
+    }
+    document.write("</tr>");
+  }
+  document.write("</table>");
+</script>
+
+</body>
+</html>

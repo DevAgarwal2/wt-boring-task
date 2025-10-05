@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Date and Validation</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h3>Current Date & Time with Greeting</h3>
+<p id="greet"></p>
+
+<script>
+  var now = new Date();
+  var hours = now.getHours();
+  var msg = "";
+  if(hours < 12) msg = "Good Morning";
+  else if(hours < 17) msg = "Good Afternoon";
+  else msg = "Good Evening";
+  document.getElementById("greet").innerHTML = msg + ", " + now.toLocaleString();
+</script>
+
+<h3>Form Validation</h3>
+<form id="myForm">
+  Email: <input type="text" id="email"><br><br>
+  Phone: <input type="text" id="phone"><br><br>
+  Password: <input type="password" id="pass"><br><br>
+  Retype Password: <input type="password" id="repass"><br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<script>
+  $("#myForm").on("submit", function(e){
+    e.preventDefault();
+    var email = $("#email").val();
+    var phone = $("#phone").val();
+    var pass = $("#pass").val();
+    var repass = $("#repass").val();
+
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){
+      alert("Enter valid email.");
+      return;
+    }
+    if(phone.length < 10){
+      alert("Phone must be at least 10 digits.");
+      return;
+    }
+    if(pass !== repass){
+      alert("Passwords do not match.");
+      return;
+    }
+    alert("Form Submitted Successfully!");
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Hands On</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    textarea { width: 200px; height: 80px; margin: 10px; }
+    p { padding: 5px; }
+  </style>
+</head>
+<body>
+
+<h3>jQuery Task Example</h3>
+
+<textarea placeholder="Write something..."></textarea>
+<textarea placeholder="Another one..."></textarea>
+
+<p>This is paragraph one.</p>
+<p>This is paragraph two.</p>
+
+<script>
+  $(document).ready(function(){
+    $("textarea").css("border", "2px solid blue");
+    $("p").css("border", "2px solid red");
+  });
+</script>
+
+</body>
+</html>
